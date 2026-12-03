@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "Documenti", "sheets": "Fogli di calcolo", "slides": "Diapositive"},
+	"panes": {"clientA": "Client A", "clientB": "Client B"},
+	"toolbar": {"bold": "G", "italic": "C", "heading1": "T1", "heading2": "T2", "bulletList": "Elenco", "numberedList": "1. Elenco", "blockquote": "Citazione", "inlineCode": "Codice", "codeBlock": "Blocco di codice"},
+	"markdown": {"sourceLabel": "Sorgente · Markdown", "previewLabel": "Anteprima · Dal vivo", "sourceButton": "Sorgente", "previewButton": "Anteprima"},
+	"docs": {"toolbarHint": "Univer Documenti — usa la barra degli strumenti sopra", "notLoaded": "Pacchetto Univer non caricato", "ready": "Editor documenti pronto"},
+	"sheets": {"toolbarHint": "Univer Fogli — usa la barra multifunzione sopra", "notLoaded": "Pacchetto Univer non caricato", "ready": "Editor fogli pronto"},
+	"slides": {"addSlide": "+ Diapositiva", "deleteSlide": "Elimina", "moveUp": "Su", "moveDown": "Giù", "duplicate": "Duplica", "present": "Presenta", "exportPptx": "PPTX", "typeLabel": "Tipo", "titleLabel": "Titolo", "bodyLabel": "Corpo", "notesLabel": "Note", "titlePlaceholder": "Titolo della diapositiva", "bodyPlaceholder": "Contenuto della diapositiva", "notesPlaceholder": "Note del relatore", "typeTitle": "Titolo", "typeContent": "Contenuto", "typeBlank": "Vuoto", "defaultTitle": "Safecloud Diapositive", "defaultBody": "Collaborativo · Crittografato · Tempo reale", "defaultNotes": "Diapositiva del titolo — modifica sotto", "agendaTitle": "Ordine del giorno", "agendaBody": "Argomento 1 · Argomento 2 · Argomento 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — barra degli strumenti completa nell'editor sotto", "notAvailable": "Impossibile caricare OnlyOffice. Controlla la directory vendor/.", "ready": "OnlyOffice pronto"},
+	"config": {"jetLabel": "Nodo", "publisherLabel": "Editore", "streamLabel": "Flusso", "createStreams": "Crea flussi", "connect": "Connetti", "reconnect": "Riconnetti", "disconnect": "Disconnetti", "settings": "Impostazioni", "closeSettings": "Chiudi impostazioni"},
+	"status": {"connected": "Connesso", "disconnected": "Disconnesso", "connecting": "Connessione in corso"},
+	"log": {"remoteUpdate": "aggiornamento testo remoto", "docSnapshot": "snapshot del documento", "cellsSync": "sincronizzazione celle", "slidesSync": "sincronizzazione diapositive"}
+}

@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "문서", "sheets": "스프레드시트", "slides": "슬라이드"},
+	"panes": {"clientA": "클라이언트 A", "clientB": "클라이언트 B"},
+	"toolbar": {"bold": "B", "italic": "I", "heading1": "제1", "heading2": "제2", "bulletList": "목록", "numberedList": "1. 목록", "blockquote": "인용", "inlineCode": "코드", "codeBlock": "코드 블록"},
+	"markdown": {"sourceLabel": "소스 · Markdown", "previewLabel": "미리보기 · 실시간", "sourceButton": "소스", "previewButton": "미리보기"},
+	"docs": {"toolbarHint": "Univer 문서 — 위의 도구 모음을 사용하세요", "notLoaded": "Univer 번들이 로드되지 않았습니다", "ready": "문서 편집기 준비 완료"},
+	"sheets": {"toolbarHint": "Univer 스프레드시트 — 위의 리본 도구 모음을 사용하세요", "notLoaded": "Univer 번들이 로드되지 않았습니다", "ready": "스프레드시트 편집기 준비 완료"},
+	"slides": {"addSlide": "+ 슬라이드", "deleteSlide": "삭제", "moveUp": "위로", "moveDown": "아래로", "duplicate": "복제", "present": "발표", "exportPptx": "PPTX", "typeLabel": "유형", "titleLabel": "제목", "bodyLabel": "본문", "notesLabel": "메모", "titlePlaceholder": "슬라이드 제목", "bodyPlaceholder": "슬라이드 내용", "notesPlaceholder": "발표자 메모", "typeTitle": "제목", "typeContent": "내용", "typeBlank": "빈 슬라이드", "defaultTitle": "Safecloud 슬라이드", "defaultBody": "협업 · 암호화 · 실시간", "defaultNotes": "제목 슬라이드 — 아래에서 편집", "agendaTitle": "안건", "agendaBody": "주제 1 · 주제 2 · 주제 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — 아래 편집기에 전체 도구 모음", "notAvailable": "OnlyOffice를 로드하지 못했습니다. vendor/ 디렉터리를 확인하세요.", "ready": "OnlyOffice 준비 완료"},
+	"config": {"jetLabel": "노드", "publisherLabel": "게시자", "streamLabel": "스트림", "createStreams": "스트림 생성", "connect": "연결", "reconnect": "재연결", "disconnect": "연결 해제", "settings": "설정", "closeSettings": "설정 닫기"},
+	"status": {"connected": "연결됨", "disconnected": "연결 끊김", "connecting": "연결 중"},
+	"log": {"remoteUpdate": "원격 텍스트 업데이트", "docSnapshot": "문서 스냅샷", "cellsSync": "셀 동기화", "slidesSync": "슬라이드 동기화"}
+}

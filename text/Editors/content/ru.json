@@ -1,0 +1,91 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {
+		"markdown": "Markdown",
+		"docs": "Документы",
+		"sheets": "Таблицы",
+		"slides": "Слайды"
+	},
+	"panes": {
+		"clientA": "Клиент A",
+		"clientB": "Клиент B"
+	},
+	"toolbar": {
+		"bold": "Ж",
+		"italic": "К",
+		"heading1": "З1",
+		"heading2": "З2",
+		"bulletList": "Список",
+		"numberedList": "1. Список",
+		"blockquote": "Цитата",
+		"inlineCode": "Код",
+		"codeBlock": "Блок кода"
+	},
+	"markdown": {
+		"sourceLabel": "Исходник · Markdown",
+		"previewLabel": "Предпросмотр · Живой",
+		"sourceButton": "Исходник",
+		"previewButton": "Просмотр"
+	},
+	"docs": {
+		"toolbarHint": "Univer Документы — используйте панель инструментов выше",
+		"notLoaded": "Пакет Univer не загружен",
+		"ready": "Редактор документов готов"
+	},
+	"sheets": {
+		"toolbarHint": "Univer Таблицы — используйте ленту инструментов выше",
+		"notLoaded": "Пакет Univer не загружен",
+		"ready": "Редактор таблиц готов"
+	},
+	"slides": {
+		"addSlide": "+ Слайд",
+		"deleteSlide": "Удалить",
+		"moveUp": "Вверх",
+		"moveDown": "Вниз",
+		"duplicate": "Копия",
+		"present": "Показ",
+		"exportPptx": "PPTX",
+		"typeLabel": "Тип",
+		"titleLabel": "Заголовок",
+		"bodyLabel": "Содержание",
+		"notesLabel": "Заметки",
+		"titlePlaceholder": "Заголовок слайда",
+		"bodyPlaceholder": "Содержание слайда",
+		"notesPlaceholder": "Заметки докладчика",
+		"typeTitle": "Титульный",
+		"typeContent": "Содержание",
+		"typeBlank": "Пустой",
+		"defaultTitle": "Safecloud Слайды",
+		"defaultBody": "Совместная работа · Шифрование · Реальное время",
+		"defaultNotes": "Титульный слайд — редактируйте ниже",
+		"agendaTitle": "Повестка",
+		"agendaBody": "Тема 1 · Тема 2 · Тема 3"
+	},
+	"onlyoffice": {
+		"toolbarHint": "OnlyOffice — полная панель инструментов в редакторе ниже",
+		"notAvailable": "Не удалось загрузить OnlyOffice. Проверьте директорию vendor/.",
+		"ready": "OnlyOffice готов"
+	},
+	"config": {
+		"jetLabel": "Узел",
+		"publisherLabel": "Издатель",
+		"streamLabel": "Поток",
+		"createStreams": "Создать потоки",
+		"connect": "Подключить",
+		"reconnect": "Переподключить",
+		"disconnect": "Отключить",
+		"settings": "Настройки",
+		"closeSettings": "Закрыть настройки"
+	},
+	"status": {
+		"connected": "Подключено",
+		"disconnected": "Отключено",
+		"connecting": "Подключение"
+	},
+	"log": {
+		"remoteUpdate": "обновление от удалённого клиента",
+		"docSnapshot": "снимок документа",
+		"cellsSync": "синхронизация ячеек",
+		"slidesSync": "синхронизация слайдов"
+	}
+}

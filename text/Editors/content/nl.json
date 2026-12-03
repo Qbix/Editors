@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "Documenten", "sheets": "Spreadsheets", "slides": "Dia's"},
+	"panes": {"clientA": "Client A", "clientB": "Client B"},
+	"toolbar": {"bold": "V", "italic": "C", "heading1": "K1", "heading2": "K2", "bulletList": "Lijst", "numberedList": "1. Lijst", "blockquote": "Citaat", "inlineCode": "Code", "codeBlock": "Codeblok"},
+	"markdown": {"sourceLabel": "Bron · Markdown", "previewLabel": "Voorbeeld · Live", "sourceButton": "Bron", "previewButton": "Voorbeeld"},
+	"docs": {"toolbarHint": "Univer Documenten — gebruik de werkbalk hierboven", "notLoaded": "Univer-pakket niet geladen", "ready": "Documenteditor gereed"},
+	"sheets": {"toolbarHint": "Univer Spreadsheets — gebruik het lint hierboven", "notLoaded": "Univer-pakket niet geladen", "ready": "Spreadsheeteditor gereed"},
+	"slides": {"addSlide": "+ Dia", "deleteSlide": "Verwijderen", "moveUp": "Omhoog", "moveDown": "Omlaag", "duplicate": "Dupliceren", "present": "Presenteren", "exportPptx": "PPTX", "typeLabel": "Type", "titleLabel": "Titel", "bodyLabel": "Inhoud", "notesLabel": "Notities", "titlePlaceholder": "Diatitel", "bodyPlaceholder": "Dia-inhoud", "notesPlaceholder": "Sprekersnotities", "typeTitle": "Titel", "typeContent": "Inhoud", "typeBlank": "Leeg", "defaultTitle": "Safecloud Dia's", "defaultBody": "Samenwerking · Versleuteld · Realtime", "defaultNotes": "Titeldia — bewerk hieronder", "agendaTitle": "Agenda", "agendaBody": "Onderwerp 1 · Onderwerp 2 · Onderwerp 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — volledige werkbalk in de editor hieronder", "notAvailable": "OnlyOffice kon niet worden geladen. Controleer de map vendor/.", "ready": "OnlyOffice gereed"},
+	"config": {"jetLabel": "Knooppunt", "publisherLabel": "Uitgever", "streamLabel": "Stream", "createStreams": "Streams aanmaken", "connect": "Verbinden", "reconnect": "Opnieuw verbinden", "disconnect": "Verbreken", "settings": "Instellingen", "closeSettings": "Instellingen sluiten"},
+	"status": {"connected": "Verbonden", "disconnected": "Verbinding verbroken", "connecting": "Verbinden"},
+	"log": {"remoteUpdate": "externe tekstupdate", "docSnapshot": "documentmomentopname", "cellsSync": "celsynchronisatie", "slidesSync": "diasynchronisatie"}
+}

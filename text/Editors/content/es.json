@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "Documentos", "sheets": "Hojas de cálculo", "slides": "Diapositivas"},
+	"panes": {"clientA": "Cliente A", "clientB": "Cliente B"},
+	"toolbar": {"bold": "N", "italic": "K", "heading1": "E1", "heading2": "E2", "bulletList": "Lista", "numberedList": "1. Lista", "blockquote": "Cita", "inlineCode": "Código", "codeBlock": "Bloque de código"},
+	"markdown": {"sourceLabel": "Fuente · Markdown", "previewLabel": "Vista previa · En vivo", "sourceButton": "Fuente", "previewButton": "Vista previa"},
+	"docs": {"toolbarHint": "Univer Documentos — use la barra de herramientas de arriba", "notLoaded": "Paquete Univer no cargado", "ready": "Editor de documentos listo"},
+	"sheets": {"toolbarHint": "Univer Hojas — use la cinta de herramientas de arriba", "notLoaded": "Paquete Univer no cargado", "ready": "Editor de hojas listo"},
+	"slides": {"addSlide": "+ Diapositiva", "deleteSlide": "Eliminar", "moveUp": "Arriba", "moveDown": "Abajo", "duplicate": "Duplicar", "present": "Presentar", "exportPptx": "PPTX", "typeLabel": "Tipo", "titleLabel": "Título", "bodyLabel": "Cuerpo", "notesLabel": "Notas", "titlePlaceholder": "Título de diapositiva", "bodyPlaceholder": "Contenido de diapositiva", "notesPlaceholder": "Notas del presentador", "typeTitle": "Título", "typeContent": "Contenido", "typeBlank": "En blanco", "defaultTitle": "Safecloud Diapositivas", "defaultBody": "Colaborativo · Cifrado · Tiempo real", "defaultNotes": "Diapositiva de título — edite abajo", "agendaTitle": "Agenda", "agendaBody": "Tema 1 · Tema 2 · Tema 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — barra de herramientas completa en el editor de abajo", "notAvailable": "OnlyOffice no pudo cargarse. Verifique el directorio vendor/.", "ready": "OnlyOffice listo"},
+	"config": {"jetLabel": "Nodo", "publisherLabel": "Editor", "streamLabel": "Flujo", "createStreams": "Crear flujos", "connect": "Conectar", "reconnect": "Reconectar", "disconnect": "Desconectar", "settings": "Ajustes", "closeSettings": "Cerrar ajustes"},
+	"status": {"connected": "Conectado", "disconnected": "Desconectado", "connecting": "Conectando"},
+	"log": {"remoteUpdate": "actualización remota", "docSnapshot": "captura de documento", "cellsSync": "sincronización de celdas", "slidesSync": "sincronización de diapositivas"}
+}

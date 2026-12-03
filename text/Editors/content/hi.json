@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "दस्तावेज़", "sheets": "स्प्रेडशीट", "slides": "स्लाइड"},
+	"panes": {"clientA": "क्लाइंट A", "clientB": "क्लाइंट B"},
+	"toolbar": {"bold": "B", "italic": "I", "heading1": "शी1", "heading2": "शी2", "bulletList": "सूची", "numberedList": "1. सूची", "blockquote": "उद्धरण", "inlineCode": "कोड", "codeBlock": "कोड ब्लॉक"},
+	"markdown": {"sourceLabel": "स्रोत · Markdown", "previewLabel": "पूर्वावलोकन · लाइव", "sourceButton": "स्रोत", "previewButton": "पूर्वावलोकन"},
+	"docs": {"toolbarHint": "Univer दस्तावेज़ — ऊपर दिए गए टूलबार का उपयोग करें", "notLoaded": "Univer बंडल लोड नहीं हुआ", "ready": "दस्तावेज़ संपादक तैयार"},
+	"sheets": {"toolbarHint": "Univer स्प्रेडशीट — ऊपर दिए गए रिबन टूलबार का उपयोग करें", "notLoaded": "Univer बंडल लोड नहीं हुआ", "ready": "स्प्रेडशीट संपादक तैयार"},
+	"slides": {"addSlide": "+ स्लाइड", "deleteSlide": "हटाएँ", "moveUp": "ऊपर", "moveDown": "नीचे", "duplicate": "प्रतिलिपि", "present": "प्रस्तुत करें", "exportPptx": "PPTX", "typeLabel": "प्रकार", "titleLabel": "शीर्षक", "bodyLabel": "मुख्य भाग", "notesLabel": "टिप्पणियाँ", "titlePlaceholder": "स्लाइड शीर्षक", "bodyPlaceholder": "स्लाइड सामग्री", "notesPlaceholder": "वक्ता की टिप्पणियाँ", "typeTitle": "शीर्षक", "typeContent": "सामग्री", "typeBlank": "खाली", "defaultTitle": "Safecloud स्लाइड", "defaultBody": "सहयोगी · एन्क्रिप्टेड · रीयल-टाइम", "defaultNotes": "शीर्षक स्लाइड — नीचे संपादित करें", "agendaTitle": "कार्यसूची", "agendaBody": "विषय 1 · विषय 2 · विषय 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — नीचे संपादक में पूर्ण टूलबार", "notAvailable": "OnlyOffice लोड करने में विफल। vendor/ डायरेक्टरी जाँचें।", "ready": "OnlyOffice तैयार"},
+	"config": {"jetLabel": "नोड", "publisherLabel": "प्रकाशक", "streamLabel": "स्ट्रीम", "createStreams": "स्ट्रीम बनाएँ", "connect": "कनेक्ट करें", "reconnect": "पुनः कनेक्ट करें", "disconnect": "डिस्कनेक्ट करें", "settings": "सेटिंग्स", "closeSettings": "सेटिंग्स बंद करें"},
+	"status": {"connected": "कनेक्टेड", "disconnected": "डिस्कनेक्टेड", "connecting": "कनेक्ट हो रहा है"},
+	"log": {"remoteUpdate": "दूरस्थ टेक्स्ट अपडेट", "docSnapshot": "दस्तावेज़ स्नैपशॉट", "cellsSync": "सेल सिंक", "slidesSync": "स्लाइड सिंक"}
+}

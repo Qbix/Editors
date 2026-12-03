@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "مستندات", "sheets": "جداول", "slides": "شرائح"},
+	"panes": {"clientA": "العميل أ", "clientB": "العميل ب"},
+	"toolbar": {"bold": "غ", "italic": "م", "heading1": "ع1", "heading2": "ع2", "bulletList": "قائمة", "numberedList": "1. قائمة", "blockquote": "اقتباس", "inlineCode": "كود", "codeBlock": "كتلة كود"},
+	"markdown": {"sourceLabel": "المصدر · Markdown", "previewLabel": "معاينة · مباشر", "sourceButton": "المصدر", "previewButton": "معاينة"},
+	"docs": {"toolbarHint": "Univer مستندات — استخدم شريط الأدوات أعلاه", "notLoaded": "لم يتم تحميل حزمة Univer", "ready": "محرر المستندات جاهز"},
+	"sheets": {"toolbarHint": "Univer جداول — استخدم شريط الأدوات أعلاه", "notLoaded": "لم يتم تحميل حزمة Univer", "ready": "محرر الجداول جاهز"},
+	"slides": {"addSlide": "+ شريحة", "deleteSlide": "حذف", "moveUp": "أعلى", "moveDown": "أسفل", "duplicate": "تكرار", "present": "عرض", "exportPptx": "PPTX", "typeLabel": "النوع", "titleLabel": "العنوان", "bodyLabel": "المحتوى", "notesLabel": "ملاحظات", "titlePlaceholder": "عنوان الشريحة", "bodyPlaceholder": "محتوى الشريحة", "notesPlaceholder": "ملاحظات المقدّم", "typeTitle": "عنوان", "typeContent": "محتوى", "typeBlank": "فارغ", "defaultTitle": "Safecloud شرائح", "defaultBody": "تعاوني · مشفّر · فوري", "defaultNotes": "شريحة العنوان — عدّل أدناه", "agendaTitle": "جدول الأعمال", "agendaBody": "موضوع 1 · موضوع 2 · موضوع 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — شريط أدوات كامل في المحرر أدناه", "notAvailable": "فشل تحميل OnlyOffice. تحقق من مجلد vendor/.", "ready": "OnlyOffice جاهز"},
+	"config": {"jetLabel": "عقدة", "publisherLabel": "الناشر", "streamLabel": "تدفق", "createStreams": "إنشاء تدفقات", "connect": "اتصال", "reconnect": "إعادة الاتصال", "disconnect": "قطع الاتصال", "settings": "الإعدادات", "closeSettings": "إغلاق الإعدادات"},
+	"status": {"connected": "متصل", "disconnected": "غير متصل", "connecting": "جارٍ الاتصال"},
+	"log": {"remoteUpdate": "تحديث نص بعيد", "docSnapshot": "لقطة المستند", "cellsSync": "مزامنة الخلايا", "slidesSync": "مزامنة الشرائح"}
+}

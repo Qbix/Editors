@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "Belgeler", "sheets": "Tablolar", "slides": "Slaytlar"},
+	"panes": {"clientA": "İstemci A", "clientB": "İstemci B"},
+	"toolbar": {"bold": "K", "italic": "İ", "heading1": "B1", "heading2": "B2", "bulletList": "Liste", "numberedList": "1. Liste", "blockquote": "Alıntı", "inlineCode": "Kod", "codeBlock": "Kod bloğu"},
+	"markdown": {"sourceLabel": "Kaynak · Markdown", "previewLabel": "Önizleme · Canlı", "sourceButton": "Kaynak", "previewButton": "Önizleme"},
+	"docs": {"toolbarHint": "Univer Belgeler — yukarıdaki araç çubuğunu kullanın", "notLoaded": "Univer paketi yüklenmedi", "ready": "Belge düzenleyici hazır"},
+	"sheets": {"toolbarHint": "Univer Tablolar — yukarıdaki şerit araç çubuğunu kullanın", "notLoaded": "Univer paketi yüklenmedi", "ready": "Tablo düzenleyici hazır"},
+	"slides": {"addSlide": "+ Slayt", "deleteSlide": "Sil", "moveUp": "Yukarı", "moveDown": "Aşağı", "duplicate": "Çoğalt", "present": "Sun", "exportPptx": "PPTX", "typeLabel": "Tür", "titleLabel": "Başlık", "bodyLabel": "İçerik", "notesLabel": "Notlar", "titlePlaceholder": "Slayt başlığı", "bodyPlaceholder": "Slayt içeriği", "notesPlaceholder": "Sunum yapan notları", "typeTitle": "Başlık", "typeContent": "İçerik", "typeBlank": "Boş", "defaultTitle": "Safecloud Slaytlar", "defaultBody": "İş birlikçi · Şifreli · Gerçek zamanlı", "defaultNotes": "Başlık slaytı — aşağıda düzenleyin", "agendaTitle": "Gündem", "agendaBody": "Konu 1 · Konu 2 · Konu 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — aşağıdaki düzenleyicide tam araç çubuğu", "notAvailable": "OnlyOffice yüklenemedi. vendor/ dizinini kontrol edin.", "ready": "OnlyOffice hazır"},
+	"config": {"jetLabel": "Düğüm", "publisherLabel": "Yayıncı", "streamLabel": "Akış", "createStreams": "Akış oluştur", "connect": "Bağlan", "reconnect": "Yeniden bağlan", "disconnect": "Bağlantıyı kes", "settings": "Ayarlar", "closeSettings": "Ayarları kapat"},
+	"status": {"connected": "Bağlı", "disconnected": "Bağlantı kesildi", "connecting": "Bağlanıyor"},
+	"log": {"remoteUpdate": "uzak metin güncellemesi", "docSnapshot": "belge anlık görüntüsü", "cellsSync": "hücre senkronizasyonu", "slidesSync": "slayt senkronizasyonu"}
+}

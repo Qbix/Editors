@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "Dokumenty", "sheets": "Arkusze", "slides": "Slajdy"},
+	"panes": {"clientA": "Klient A", "clientB": "Klient B"},
+	"toolbar": {"bold": "B", "italic": "I", "heading1": "N1", "heading2": "N2", "bulletList": "Lista", "numberedList": "1. Lista", "blockquote": "Cytat", "inlineCode": "Kod", "codeBlock": "Blok kodu"},
+	"markdown": {"sourceLabel": "Źródło · Markdown", "previewLabel": "Podgląd · Na żywo", "sourceButton": "Źródło", "previewButton": "Podgląd"},
+	"docs": {"toolbarHint": "Univer Dokumenty — użyj paska narzędzi powyżej", "notLoaded": "Pakiet Univer nie został załadowany", "ready": "Edytor dokumentów gotowy"},
+	"sheets": {"toolbarHint": "Univer Arkusze — użyj wstążki powyżej", "notLoaded": "Pakiet Univer nie został załadowany", "ready": "Edytor arkuszy gotowy"},
+	"slides": {"addSlide": "+ Slajd", "deleteSlide": "Usuń", "moveUp": "W górę", "moveDown": "W dół", "duplicate": "Duplikuj", "present": "Prezentuj", "exportPptx": "PPTX", "typeLabel": "Typ", "titleLabel": "Tytuł", "bodyLabel": "Treść", "notesLabel": "Notatki", "titlePlaceholder": "Tytuł slajdu", "bodyPlaceholder": "Treść slajdu", "notesPlaceholder": "Notatki prelegenta", "typeTitle": "Tytuł", "typeContent": "Treść", "typeBlank": "Pusty", "defaultTitle": "Safecloud Slajdy", "defaultBody": "Współpraca · Szyfrowanie · Czas rzeczywisty", "defaultNotes": "Slajd tytułowy — edytuj poniżej", "agendaTitle": "Porządek obrad", "agendaBody": "Temat 1 · Temat 2 · Temat 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — pełny pasek narzędzi w edytorze poniżej", "notAvailable": "Nie udało się załadować OnlyOffice. Sprawdź katalog vendor/.", "ready": "OnlyOffice gotowy"},
+	"config": {"jetLabel": "Węzeł", "publisherLabel": "Wydawca", "streamLabel": "Strumień", "createStreams": "Utwórz strumienie", "connect": "Połącz", "reconnect": "Połącz ponownie", "disconnect": "Rozłącz", "settings": "Ustawienia", "closeSettings": "Zamknij ustawienia"},
+	"status": {"connected": "Połączono", "disconnected": "Rozłączono", "connecting": "Łączenie"},
+	"log": {"remoteUpdate": "zdalna aktualizacja tekstu", "docSnapshot": "migawka dokumentu", "cellsSync": "synchronizacja komórek", "slidesSync": "synchronizacja slajdów"}
+}

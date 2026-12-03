@@ -1,0 +1,91 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {
+		"markdown": "Markdown",
+		"docs": "מסמכים",
+		"sheets": "גיליונות",
+		"slides": "שקופיות"
+	},
+	"panes": {
+		"clientA": "לקוח A",
+		"clientB": "לקוח B"
+	},
+	"toolbar": {
+		"bold": "ב",
+		"italic": "נ",
+		"heading1": "כ1",
+		"heading2": "כ2",
+		"bulletList": "רשימה",
+		"numberedList": "1. רשימה",
+		"blockquote": "ציטוט",
+		"inlineCode": "קוד",
+		"codeBlock": "בלוק קוד"
+	},
+	"markdown": {
+		"sourceLabel": "מקור · Markdown",
+		"previewLabel": "תצוגה מקדימה · חי",
+		"sourceButton": "מקור",
+		"previewButton": "תצוגה"
+	},
+	"docs": {
+		"toolbarHint": "Univer מסמכים — השתמשו בסרגל הכלים למעלה",
+		"notLoaded": "חבילת Univer לא נטענה",
+		"ready": "עורך מסמכים מוכן"
+	},
+	"sheets": {
+		"toolbarHint": "Univer גיליונות — השתמשו בסרגל הכלים למעלה",
+		"notLoaded": "חבילת Univer לא נטענה",
+		"ready": "עורך גיליונות מוכן"
+	},
+	"slides": {
+		"addSlide": "+ שקופית",
+		"deleteSlide": "מחק",
+		"moveUp": "למעלה",
+		"moveDown": "למטה",
+		"duplicate": "שכפל",
+		"present": "הצג",
+		"exportPptx": "PPTX",
+		"typeLabel": "סוג",
+		"titleLabel": "כותרת",
+		"bodyLabel": "תוכן",
+		"notesLabel": "הערות",
+		"titlePlaceholder": "כותרת שקופית",
+		"bodyPlaceholder": "תוכן שקופית",
+		"notesPlaceholder": "הערות מציג",
+		"typeTitle": "כותרת",
+		"typeContent": "תוכן",
+		"typeBlank": "ריק",
+		"defaultTitle": "Safecloud שקופיות",
+		"defaultBody": "שיתופי · מוצפן · בזמן אמת",
+		"defaultNotes": "שקופית כותרת — ערכו למטה",
+		"agendaTitle": "סדר יום",
+		"agendaBody": "נושא 1 · נושא 2 · נושא 3"
+	},
+	"onlyoffice": {
+		"toolbarHint": "OnlyOffice — סרגל כלים מלא בעורך למטה",
+		"notAvailable": "OnlyOffice לא נטען. בדקו את תיקיית vendor/.",
+		"ready": "OnlyOffice מוכן"
+	},
+	"config": {
+		"jetLabel": "צומת",
+		"publisherLabel": "מפרסם",
+		"streamLabel": "זרם",
+		"createStreams": "צור זרמים",
+		"connect": "התחבר",
+		"reconnect": "התחבר מחדש",
+		"disconnect": "התנתק",
+		"settings": "הגדרות",
+		"closeSettings": "סגור הגדרות"
+	},
+	"status": {
+		"connected": "מחובר",
+		"disconnected": "מנותק",
+		"connecting": "מתחבר"
+	},
+	"log": {
+		"remoteUpdate": "עדכון מלקוח מרוחק",
+		"docSnapshot": "תמונת מצב מסמך",
+		"cellsSync": "סנכרון תאים",
+		"slidesSync": "סנכרון שקופיות"
+	}
+}

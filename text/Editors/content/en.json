@@ -1,0 +1,91 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {
+		"markdown": "Markdown",
+		"docs": "Docs",
+		"sheets": "Sheets",
+		"slides": "Slides"
+	},
+	"panes": {
+		"clientA": "Client A",
+		"clientB": "Client B"
+	},
+	"toolbar": {
+		"bold": "B",
+		"italic": "I",
+		"heading1": "H1",
+		"heading2": "H2",
+		"bulletList": "List",
+		"numberedList": "1. List",
+		"blockquote": "Quote",
+		"inlineCode": "Code",
+		"codeBlock": "Code Block"
+	},
+	"markdown": {
+		"sourceLabel": "Source · Markdown",
+		"previewLabel": "Preview · Live",
+		"sourceButton": "Source",
+		"previewButton": "Preview"
+	},
+	"docs": {
+		"toolbarHint": "Univer Docs — use the built-in toolbar above",
+		"notLoaded": "Univer bundle not loaded",
+		"ready": "Docs editor ready"
+	},
+	"sheets": {
+		"toolbarHint": "Univer Sheets — use the built-in ribbon toolbar above",
+		"notLoaded": "Univer bundle not loaded",
+		"ready": "Sheets editor ready"
+	},
+	"slides": {
+		"addSlide": "+ Slide",
+		"deleteSlide": "Del",
+		"moveUp": "Up",
+		"moveDown": "Down",
+		"duplicate": "Dupe",
+		"present": "Present",
+		"exportPptx": "PPTX",
+		"typeLabel": "Type",
+		"titleLabel": "Title",
+		"bodyLabel": "Body",
+		"notesLabel": "Notes",
+		"titlePlaceholder": "Slide title",
+		"bodyPlaceholder": "Slide content",
+		"notesPlaceholder": "Speaker notes",
+		"typeTitle": "Title",
+		"typeContent": "Content",
+		"typeBlank": "Blank",
+		"defaultTitle": "Safecloud Slides",
+		"defaultBody": "Collaborative · Encrypted · Real-time",
+		"defaultNotes": "Title slide — edit below",
+		"agendaTitle": "Agenda",
+		"agendaBody": "Topic 1 · Topic 2 · Topic 3"
+	},
+	"onlyoffice": {
+		"toolbarHint": "OnlyOffice — full toolbar in editor below",
+		"notAvailable": "OnlyOffice failed to load. Check vendor/ directory.",
+		"ready": "OnlyOffice ready"
+	},
+	"config": {
+		"jetLabel": "Jet",
+		"publisherLabel": "Publisher",
+		"streamLabel": "Stream",
+		"createStreams": "Create Streams",
+		"connect": "Connect",
+		"reconnect": "Reconnect",
+		"disconnect": "Disconnect",
+		"settings": "Settings",
+		"closeSettings": "Close Settings"
+	},
+	"status": {
+		"connected": "Connected",
+		"disconnected": "Disconnected",
+		"connecting": "Connecting"
+	},
+	"log": {
+		"remoteUpdate": "remote text update",
+		"docSnapshot": "doc snapshot",
+		"cellsSync": "cells sync",
+		"slidesSync": "slides sync"
+	}
+}

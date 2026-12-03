@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "Dokumente", "sheets": "Tabellen", "slides": "Folien"},
+	"panes": {"clientA": "Client A", "clientB": "Client B"},
+	"toolbar": {"bold": "F", "italic": "K", "heading1": "Ü1", "heading2": "Ü2", "bulletList": "Liste", "numberedList": "1. Liste", "blockquote": "Zitat", "inlineCode": "Code", "codeBlock": "Codeblock"},
+	"markdown": {"sourceLabel": "Quelle · Markdown", "previewLabel": "Vorschau · Live", "sourceButton": "Quelle", "previewButton": "Vorschau"},
+	"docs": {"toolbarHint": "Univer Dokumente — nutzen Sie die Symbolleiste oben", "notLoaded": "Univer-Paket nicht geladen", "ready": "Dokumenteditor bereit"},
+	"sheets": {"toolbarHint": "Univer Tabellen — nutzen Sie das Menüband oben", "notLoaded": "Univer-Paket nicht geladen", "ready": "Tabelleneditor bereit"},
+	"slides": {"addSlide": "+ Folie", "deleteSlide": "Entf", "moveUp": "Hoch", "moveDown": "Runter", "duplicate": "Duplizieren", "present": "Präsentieren", "exportPptx": "PPTX", "typeLabel": "Typ", "titleLabel": "Titel", "bodyLabel": "Inhalt", "notesLabel": "Notizen", "titlePlaceholder": "Folientitel", "bodyPlaceholder": "Folieninhalt", "notesPlaceholder": "Sprechernotizen", "typeTitle": "Titel", "typeContent": "Inhalt", "typeBlank": "Leer", "defaultTitle": "Safecloud Folien", "defaultBody": "Kollaborativ · Verschlüsselt · Echtzeit", "defaultNotes": "Titelfolie — unten bearbeiten", "agendaTitle": "Tagesordnung", "agendaBody": "Thema 1 · Thema 2 · Thema 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — vollständige Symbolleiste im Editor unten", "notAvailable": "OnlyOffice konnte nicht geladen werden. Prüfen Sie das Verzeichnis vendor/.", "ready": "OnlyOffice bereit"},
+	"config": {"jetLabel": "Knoten", "publisherLabel": "Herausgeber", "streamLabel": "Stream", "createStreams": "Streams erstellen", "connect": "Verbinden", "reconnect": "Neu verbinden", "disconnect": "Trennen", "settings": "Einstellungen", "closeSettings": "Einstellungen schließen"},
+	"status": {"connected": "Verbunden", "disconnected": "Getrennt", "connecting": "Verbindung wird hergestellt"},
+	"log": {"remoteUpdate": "Remote-Textaktualisierung", "docSnapshot": "Dokument-Snapshot", "cellsSync": "Zellensynchronisation", "slidesSync": "Foliensynchronisation"}
+}

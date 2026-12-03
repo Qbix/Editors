@@ -1,0 +1,120 @@
+.Editors-fileToolbar {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    gap: 4px;
+    background: var(--surface, #1e1e2e);
+    border-bottom: 1px solid var(--border, #333);
+    font-size: 0.78rem;
+    user-select: none;
+}
+
+.Editors-fileToolbar-buttons {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.Editors-fileToolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: var(--bg, #2a2a3a);
+    color: var(--text, #e2e8f0);
+    border: 1px solid var(--border, #444);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    white-space: nowrap;
+    transition: background 0.15s;
+}
+
+.Editors-fileToolbar-btn:hover {
+    background: var(--accent, #6366f1);
+    color: #fff;
+}
+
+.Editors-fileToolbar-open {
+    cursor: pointer;
+}
+
+.Editors-fileToolbar-export-wrap {
+    position: relative;
+}
+
+.Editors-fileToolbar-export-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    min-width: 180px;
+    background: var(--surface, #1e1e2e);
+    border: 1px solid var(--border, #444);
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    padding: 4px 0;
+    margin-top: 2px;
+}
+
+.Editors-fileToolbar-export-item {
+    padding: 6px 14px;
+    cursor: pointer;
+    color: var(--text, #e2e8f0);
+    font-size: 0.78rem;
+}
+
+.Editors-fileToolbar-export-item:hover {
+    background: var(--accent, #6366f1);
+    color: #fff;
+}
+
+.Editors-fileToolbar-status {
+    margin-left: 8px;
+    color: var(--muted, #888);
+    font-size: 0.72rem;
+    font-style: italic;
+}
+
+.Editors-fileToolbar-save {
+    background: var(--accent, #6366f1) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+}
+
+/* ── Drag-and-drop overlay ─────────────────────────────────────────── */
+
+.Editors-fileToolbar-dropzone {
+    position: absolute;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(99, 102, 241, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.Editors-fileToolbar-dropzone-inner {
+    padding: 24px 48px;
+    border: 2px dashed var(--accent, #6366f1);
+    border-radius: 12px;
+    color: var(--accent, #6366f1);
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: rgba(0,0,0,0.5);
+}
+
+/* ── fileManager dialog ────────────────────────────────────────────── */
+
+.Editors-fileToolbar-fileManager-dialog {
+    min-width: 400px;
+    min-height: 500px;
+}
+
+.Editors-fileToolbar-fileManager {
+    height: 100%;
+    min-height: 400px;
+}

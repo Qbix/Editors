@@ -1,0 +1,58 @@
+{
+    "Q": {
+        "pluginInfo": {
+            "Editors": {
+                "version": "1.1.0",
+                "compatible": "1.0",
+                "requires": {
+                    "Q": "1.0",
+                    "Users": "1.0",
+                    "Streams": "1.0"
+                }
+            }
+        },
+        "javascript": {
+            "Editors": {
+                "js": [
+                    "js/Editors.js",
+                    "js/sandbox/host.js"
+                ],
+                "tools": [
+                    "js/tools/document.js",
+                    "js/tools/docs.js",
+                    "js/tools/sheets.js",
+                    "js/tools/slides.js",
+                    "js/tools/fileToolbar.js",
+                    "js/tools/collab.js"
+                ],
+                "css": [
+                    "css/tools/fileToolbar.css"
+                ],
+                "methods": [
+                    "js/methods/Editors/DocStore.js",
+                    "js/methods/Editors/YjsProvider.js"
+                ]
+            }
+        }
+    },
+    "Editors": {
+        "collab": {
+            "snapshotInterval": 60,
+            "debounceMs": 300
+        },
+        "modes": {
+            "docs": true,
+            "sheets": true,
+            "markdown": true,
+            "slides": true
+        },
+        "sandbox": {
+            "origin": null,
+            "resizeInterval": 200
+        },
+        "onlyoffice": {
+            "vendorPath": "{{Editors}}/vendor/",
+            "locales": ["ar","de","en","es","fr","he","it","ja","ko","nl","pl","pt","ru","tr","zh"]
+        }
+    }
+}

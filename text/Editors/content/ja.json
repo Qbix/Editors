@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "ドキュメント", "sheets": "スプレッドシート", "slides": "スライド"},
+	"panes": {"clientA": "クライアント A", "clientB": "クライアント B"},
+	"toolbar": {"bold": "B", "italic": "I", "heading1": "見1", "heading2": "見2", "bulletList": "リスト", "numberedList": "1. リスト", "blockquote": "引用", "inlineCode": "コード", "codeBlock": "コードブロック"},
+	"markdown": {"sourceLabel": "ソース · Markdown", "previewLabel": "プレビュー · ライブ", "sourceButton": "ソース", "previewButton": "プレビュー"},
+	"docs": {"toolbarHint": "Univer ドキュメント — 上部のツールバーを使用してください", "notLoaded": "Univer バンドルが読み込まれていません", "ready": "ドキュメントエディタ準備完了"},
+	"sheets": {"toolbarHint": "Univer スプレッドシート — 上部のリボンツールバーを使用してください", "notLoaded": "Univer バンドルが読み込まれていません", "ready": "スプレッドシートエディタ準備完了"},
+	"slides": {"addSlide": "+ スライド", "deleteSlide": "削除", "moveUp": "上へ", "moveDown": "下へ", "duplicate": "複製", "present": "発表", "exportPptx": "PPTX", "typeLabel": "種類", "titleLabel": "タイトル", "bodyLabel": "本文", "notesLabel": "ノート", "titlePlaceholder": "スライドタイトル", "bodyPlaceholder": "スライド内容", "notesPlaceholder": "発表者ノート", "typeTitle": "タイトル", "typeContent": "コンテンツ", "typeBlank": "白紙", "defaultTitle": "Safecloud スライド", "defaultBody": "共同作業 · 暗号化 · リアルタイム", "defaultNotes": "タイトルスライド — 下で編集", "agendaTitle": "議題", "agendaBody": "トピック 1 · トピック 2 · トピック 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — 下のエディタにフルツールバー", "notAvailable": "OnlyOffice の読み込みに失敗しました。vendor/ ディレクトリを確認してください。", "ready": "OnlyOffice 準備完了"},
+	"config": {"jetLabel": "ノード", "publisherLabel": "パブリッシャー", "streamLabel": "ストリーム", "createStreams": "ストリームを作成", "connect": "接続", "reconnect": "再接続", "disconnect": "切断", "settings": "設定", "closeSettings": "設定を閉じる"},
+	"status": {"connected": "接続済み", "disconnected": "切断済み", "connecting": "接続中"},
+	"log": {"remoteUpdate": "リモートテキスト更新", "docSnapshot": "ドキュメントスナップショット", "cellsSync": "セル同期", "slidesSync": "スライド同期"}
+}

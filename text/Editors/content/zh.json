@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "文档", "sheets": "表格", "slides": "幻灯片"},
+	"panes": {"clientA": "客户端 A", "clientB": "客户端 B"},
+	"toolbar": {"bold": "B", "italic": "I", "heading1": "标1", "heading2": "标2", "bulletList": "列表", "numberedList": "1. 列表", "blockquote": "引用", "inlineCode": "代码", "codeBlock": "代码块"},
+	"markdown": {"sourceLabel": "源码 · Markdown", "previewLabel": "预览 · 实时", "sourceButton": "源码", "previewButton": "预览"},
+	"docs": {"toolbarHint": "Univer 文档 — 使用上方内置工具栏", "notLoaded": "Univer 组件未加载", "ready": "文档编辑器就绪"},
+	"sheets": {"toolbarHint": "Univer 表格 — 使用上方功能区工具栏", "notLoaded": "Univer 组件未加载", "ready": "表格编辑器就绪"},
+	"slides": {"addSlide": "+ 幻灯片", "deleteSlide": "删除", "moveUp": "上移", "moveDown": "下移", "duplicate": "复制", "present": "演示", "exportPptx": "PPTX", "typeLabel": "类型", "titleLabel": "标题", "bodyLabel": "正文", "notesLabel": "备注", "titlePlaceholder": "幻灯片标题", "bodyPlaceholder": "幻灯片内容", "notesPlaceholder": "演讲者备注", "typeTitle": "标题页", "typeContent": "内容页", "typeBlank": "空白", "defaultTitle": "Safecloud 幻灯片", "defaultBody": "协作 · 加密 · 实时", "defaultNotes": "标题幻灯片 — 在下方编辑", "agendaTitle": "议程", "agendaBody": "主题 1 · 主题 2 · 主题 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — 下方编辑器中的完整工具栏", "notAvailable": "OnlyOffice 加载失败。请检查 vendor/ 目录。", "ready": "OnlyOffice 就绪"},
+	"config": {"jetLabel": "节点", "publisherLabel": "发布者", "streamLabel": "流", "createStreams": "创建流", "connect": "连接", "reconnect": "重新连接", "disconnect": "断开", "settings": "设置", "closeSettings": "关闭设置"},
+	"status": {"connected": "已连接", "disconnected": "已断开", "connecting": "连接中"},
+	"log": {"remoteUpdate": "远程文本更新", "docSnapshot": "文档快照", "cellsSync": "单元格同步", "slidesSync": "幻灯片同步"}
+}

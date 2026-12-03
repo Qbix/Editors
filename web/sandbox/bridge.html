@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body.autogrow{height:auto;overflow:visible}
+#editor-root{width:100%;height:100%;position:relative;overflow:hidden}
+.autogrow #editor-root{height:auto;min-height:100%;overflow:visible}
+</style>
+</head><body>
+<div id="editor-root"></div>
+<script>
+/**
+ * bridge.html — Sandboxed editor host page.
+ *
+ * Loaded inside a sandboxed iframe (opaque origin by default).
+ * All interaction with the parent page goes through postMessage.
+ * No untrusted editor code ever touches the parent's DOM, cookies,
+ * or JS context.
+ *
+ * Protocol (parent → bridge):
+ *   init           – load engine scripts, create editor
+ *   containerResize – container dimensions changed
+ *   save           – export document
+ *   import         – import a file (OnlyOffice)
+ *   getContent     – read text content (CodeMirror)
+ *   setContent     – write text content (CodeMirror)
+ *   focus          – focus the editor
+ *   destroy        – tear down
+ *
+ * Protocol (bridge → parent):
+ *   bridge-ready   – bridge page loaded, ready for init
+ *   ready          – editor initialised
+ *   modified       – document dirty state changed
+ *   contentResize  – auto-grow: editor height changed
+ *   saved          – export result (with Transferable buffer)
+ *   imported       – import complete
+ *   content        – text content response
+ *   error          – something went wrong
+ */
+(function () {
+'use strict';
+
+var root = document.getElementById('editor-root');
+var editor = null;
+var autoGrow = false;
+var resizeInterval = 200;
+var _resizeTimer = null;
+var _resizeObs = null;
+var _lastH = 0;
+
+function post(msg, transfers) {
+    try { parent.postMessage(msg, '*', transfers || []); } catch (e) {}
+}
+
+// ── Script / style loader ────────────────────────────────────
+
+function loadScript(src) {
+    return new Promise(function (ok, fail) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.onload = ok;
+        s.onerror = function () { fail(new Error('Script failed: ' + src)); };
+        document.head.appendChild(s);
+    });
+}
+
+function loadStyle(href) {
+    return new Promise(function (ok) {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = href;
+        l.onload = ok;
+        l.onerror = ok; // CSS failure is non-fatal
+        document.head.appendChild(l);
+    });
+}
+
+/** Load styles in parallel, scripts sequentially (order matters). */
+function loadAll(scripts, styles) {
+    var promises = (styles || []).map(loadStyle);
+    var chain = Promise.resolve();
+    (scripts || []).forEach(function (src) {
+        chain = chain.then(function () { return loadScript(src); });
+    });
+    promises.push(chain);
+    return Promise.all(promises);
+}
+
+// ── Engine: CodeMirror ───────────────────────────────────────
+
+function initCodeMirror(cfg) {
+    /* global CodeMirror */
+    var cm = CodeMirror(root, {
+        mode:          cfg.mode || 'markdown',
+        theme:         cfg.theme || 'default',
+        lineWrapping:  true,
+        lineNumbers:   !!cfg.lineNumbers,
+        placeholder:   cfg.placeholder || ''
+    });
+    if (cfg.content) cm.setValue(cfg.content);
+    cm.on('change', function () { post({ evt: 'modified', dirty: true }); });
+
+    return Promise.resolve({
+        type: 'codemirror',
+        getContent: function () { return cm.getValue(); },
+        setContent: function (v) { cm.setValue(v); },
+        save: function (fmt) {
+            var t = cm.getValue();
+            return Promise.resolve({
+                buffer:   new TextEncoder().encode(t).buffer,
+                fileName: 'document.' + (fmt || 'md'),
+                fileType: fmt || 'md'
+            });
+        },
+        resize: function () { cm.refresh(); },
+        focus:  function () { cm.focus(); },
+        destroy: function () {},
+        autoGrows: true
+    });
+}
+
+// ── Engine: OnlyOffice ───────────────────────────────────────
+
+function initOnlyOffice(cfg) {
+    /* global OnlyOfficeIntegration */
+    if (typeof OnlyOfficeIntegration === 'undefined') {
+        return Promise.reject(new Error('OnlyOfficeIntegration not loaded'));
+    }
+    var currentHandle = null;
+    return OnlyOfficeIntegration.createEditor(root, {
+        fileType: cfg.fileType || 'docx',
+        title:    cfg.title || 'Untitled',
+        mode:     cfg.mode || 'edit',
+        lang:     cfg.lang || 'en',
+        baseUrl:  cfg.baseUrl,
+        document: cfg.document || null,
+        user:     cfg.user || { id: 'user-1', name: 'User' },
+        onReady:  function () {},
+        onError:  function (e) { post({ evt: 'error', message: String(e) }); }
+    }).then(function (handle) {
+        currentHandle = handle;
+        return {
+            type: 'onlyoffice',
+            save: function (fmt) { return currentHandle.save(fmt); },
+            resize:  function () {},
+            focus:   function () {},
+            destroy: function () { currentHandle.destroy(); },
+            autoGrows: false,
+            importFile: function (buf, name) {
+                var file = new File([buf], name);
+                return OnlyOfficeIntegration.importFile(file).then(function (res) {
+                    currentHandle.destroy();
+                    root.innerHTML = '';
+                    return OnlyOfficeIntegration.createEditor(root, {
+                        fileType: name.split('.').pop() || 'docx',
+                        title:    name,
+                        document: res.bin,
+                        mode:     cfg.mode || 'edit',
+                        lang:     cfg.lang || 'en',
+                        baseUrl:  cfg.baseUrl,
+                        user:     cfg.user || { id: 'user-1', name: 'User' }
+                    }).then(function (h2) {
+                        currentHandle = h2;
+                        return { type: res.type };
+                    });
+                });
+            }
+        };
+    });
+}
+
+// ── Engine: Univer ───────────────────────────────────────────
+
+function initUniver(cfg) {
+    /* global UniverBundle */
+    if (typeof UniverBundle === 'undefined') {
+        return Promise.reject(new Error('UniverBundle not loaded'));
+    }
+    var uType = cfg.type === 'sheets'
+        ? UniverBundle.UniverSheetType
+        : UniverBundle.UniverDocType;
+    var result = UniverBundle.createUniver(root, uType);
+    return Promise.resolve({
+        type: 'univer',
+        resize:  function () {},
+        focus:   function () {},
+        destroy: function () { if (result && result.dispose) result.dispose(); },
+        autoGrows: false
+    });
+}
+
+// ── Engine: Fabric.js ────────────────────────────────────────
+
+function initFabric(cfg) {
+    /* global fabric */
+    if (typeof fabric === 'undefined') {
+        return Promise.reject(new Error('fabric.js not loaded'));
+    }
+    var c = document.createElement('canvas');
+    c.width  = cfg.width  || root.clientWidth  || 960;
+    c.height = cfg.height || root.clientHeight || 540;
+    root.appendChild(c);
+    var fc = new fabric.Canvas(c, {
+        backgroundColor: cfg.backgroundColor || '#ffffff',
+        selection: true
+    });
+    return Promise.resolve({
+        type: 'fabric',
+        resize: function (w, h) {
+            if (w && h) fc.setDimensions({ width: w, height: h });
+        },
+        focus:   function () { c.focus(); },
+        destroy: function () { fc.dispose(); },
+        autoGrows: false
+    });
+}
+
+var engines = {
+    codemirror: initCodeMirror,
+    onlyoffice: initOnlyOffice,
+    univer:     initUniver,
+    fabric:     initFabric
+};
+
+// ── Resize monitor (auto-grow) ───────────────────────────────
+
+function startResizeMonitor() {
+    if (!autoGrow || !editor || !editor.autoGrows) return;
+
+    function check() {
+        var el = root.firstElementChild || root;
+        var h = Math.max(el.scrollHeight, el.offsetHeight, root.scrollHeight);
+        if (h > 0 && h !== _lastH) {
+            _lastH = h;
+            post({ evt: 'contentResize', height: h });
+        }
+    }
+
+    // ResizeObserver catches most layout changes
+    if (typeof ResizeObserver !== 'undefined') {
+        _resizeObs = new ResizeObserver(check);
+        _resizeObs.observe(root);
+        // Also observe the first child (the editor wrapper)
+        if (root.firstElementChild) {
+            _resizeObs.observe(root.firstElementChild);
+        }
+    }
+
+    // Interval backup — catches cases ResizeObserver misses
+    // (canvas redraws, internal editor layout that doesn't trigger
+    //  a geometry change on the observed element)
+    _resizeTimer = setInterval(check, resizeInterval);
+}
+
+function stopResizeMonitor() {
+    if (_resizeObs)   { _resizeObs.disconnect(); _resizeObs = null; }
+    if (_resizeTimer) { clearInterval(_resizeTimer); _resizeTimer = null; }
+}
+
+// ── Message handler ──────────────────────────────────────────
+
+window.addEventListener('message', function (e) {
+    var m = e.data;
+    if (!m || !m.cmd) return;
+
+    switch (m.cmd) {
+
+    case 'init':
+        autoGrow = !!m.autoGrow;
+        resizeInterval = m.resizeInterval || 200;
+        if (autoGrow) document.body.classList.add('autogrow');
+        if (m.size) {
+            root.style.width = m.size.width + 'px';
+            if (!autoGrow) root.style.height = m.size.height + 'px';
+        }
+        var fn = engines[m.engine];
+        if (!fn) {
+            post({ evt: 'error', message: 'Unknown engine: ' + m.engine });
+            return;
+        }
+        loadAll(m.scripts, m.styles).then(function () {
+            return fn(m.config || {});
+        }).then(function (ed) {
+            editor = ed;
+            startResizeMonitor();
+            post({ evt: 'ready', engine: m.engine });
+        }).catch(function (err) {
+            post({ evt: 'error', message: err.message || String(err) });
+        });
+        break;
+
+    case 'containerResize':
+        root.style.width = m.width + 'px';
+        if (!autoGrow) root.style.height = m.height + 'px';
+        if (editor && editor.resize) {
+            editor.resize(m.width, autoGrow ? undefined : m.height);
+        }
+        break;
+
+    case 'save':
+        if (!editor || !editor.save) {
+            post({ evt: 'saved', requestId: m.requestId, error: 'No editor' });
+            return;
+        }
+        editor.save(m.format).then(function (r) {
+            post({ evt: 'saved', requestId: m.requestId,
+                   buffer: r.buffer, fileName: r.fileName,
+                   fileType: r.fileType },
+                 [r.buffer]);
+        }).catch(function (err) {
+            post({ evt: 'saved', requestId: m.requestId, error: err.message });
+        });
+        break;
+
+    case 'import':
+        if (!editor || !editor.importFile) {
+            post({ evt: 'imported', requestId: m.requestId, error: 'Not supported' });
+            return;
+        }
+        editor.importFile(m.buffer, m.fileName).then(function (r) {
+            post({ evt: 'imported', requestId: m.requestId, type: r.type });
+        }).catch(function (err) {
+            post({ evt: 'imported', requestId: m.requestId, error: err.message });
+        });
+        break;
+
+    case 'getContent':
+        var content = (editor && editor.getContent) ? editor.getContent() : null;
+        post({ evt: 'content', requestId: m.requestId, content: content });
+        break;
+
+    case 'setContent':
+        if (editor && editor.setContent) editor.setContent(m.content);
+        break;
+
+    case 'focus':
+        if (editor && editor.focus) editor.focus();
+        break;
+
+    case 'destroy':
+        stopResizeMonitor();
+        if (editor && editor.destroy) editor.destroy();
+        editor = null;
+        root.innerHTML = '';
+        break;
+    }
+});
+
+// Signal that the bridge page is loaded and waiting for init
+post({ evt: 'bridge-ready' });
+})();
+</script>
+</body></html>

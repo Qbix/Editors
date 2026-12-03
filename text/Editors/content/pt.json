@@ -1,0 +1,14 @@
+{
+	"title": "Safecloud Suite",
+	"tabs": {"markdown": "Markdown", "docs": "Documentos", "sheets": "Planilhas", "slides": "Slides"},
+	"panes": {"clientA": "Cliente A", "clientB": "Cliente B"},
+	"toolbar": {"bold": "N", "italic": "I", "heading1": "T1", "heading2": "T2", "bulletList": "Lista", "numberedList": "1. Lista", "blockquote": "Citação", "inlineCode": "Código", "codeBlock": "Bloco de código"},
+	"markdown": {"sourceLabel": "Fonte · Markdown", "previewLabel": "Visualização · Ao vivo", "sourceButton": "Fonte", "previewButton": "Visualização"},
+	"docs": {"toolbarHint": "Univer Documentos — use a barra de ferramentas acima", "notLoaded": "Pacote Univer não carregado", "ready": "Editor de documentos pronto"},
+	"sheets": {"toolbarHint": "Univer Planilhas — use a faixa de opções acima", "notLoaded": "Pacote Univer não carregado", "ready": "Editor de planilhas pronto"},
+	"slides": {"addSlide": "+ Slide", "deleteSlide": "Excluir", "moveUp": "Acima", "moveDown": "Abaixo", "duplicate": "Duplicar", "present": "Apresentar", "exportPptx": "PPTX", "typeLabel": "Tipo", "titleLabel": "Título", "bodyLabel": "Corpo", "notesLabel": "Notas", "titlePlaceholder": "Título do slide", "bodyPlaceholder": "Conteúdo do slide", "notesPlaceholder": "Notas do apresentador", "typeTitle": "Título", "typeContent": "Conteúdo", "typeBlank": "Em branco", "defaultTitle": "Safecloud Slides", "defaultBody": "Colaborativo · Criptografado · Tempo real", "defaultNotes": "Slide de título — edite abaixo", "agendaTitle": "Pauta", "agendaBody": "Tópico 1 · Tópico 2 · Tópico 3"},
+	"onlyoffice": {"toolbarHint": "OnlyOffice — barra de ferramentas completa no editor abaixo", "notAvailable": "Falha ao carregar o OnlyOffice. Verifique o diretório vendor/.", "ready": "OnlyOffice pronto"},
+	"config": {"jetLabel": "Nó", "publisherLabel": "Publicador", "streamLabel": "Fluxo", "createStreams": "Criar fluxos", "connect": "Conectar", "reconnect": "Reconectar", "disconnect": "Desconectar", "settings": "Configurações", "closeSettings": "Fechar configurações"},
+	"status": {"connected": "Conectado", "disconnected": "Desconectado", "connecting": "Conectando"},
+	"log": {"remoteUpdate": "atualização remota de texto", "docSnapshot": "captura do documento", "cellsSync": "sincronização de células", "slidesSync": "sincronização de slides"}
+}
