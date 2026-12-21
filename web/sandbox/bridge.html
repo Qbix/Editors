@@ -2,6 +2,13 @@
 <html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* Compatibility shim: OnlyOffice's engine references a bare `chrome` global on
+   some code paths; it is absent in non-Chrome/headless/worker-ish contexts and
+   throws ReferenceError, which stalls the editor. Define it as an empty object
+   so those feature checks fall through harmlessly. */
+window.chrome = window.chrome || {};
+</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden}
@@ -137,6 +144,7 @@ function initOnlyOffice(cfg) {
         lang:     cfg.lang || 'en',
         baseUrl:  cfg.baseUrl,
         document: cfg.document || null,
+        headerColor: cfg.headerColor || null,
         user:     cfg.user || { id: 'user-1', name: 'User' },
         onReady:  function () {},
         onError:  function (e) { post({ evt: 'error', message: String(e) }); }
@@ -158,6 +166,8 @@ function initOnlyOffice(cfg) {
                         fileType: name.split('.').pop() || 'docx',
                         title:    name,
                         document: res.bin,
+                        media:    res.media,
+                        headerColor: cfg.headerColor || null,
                         mode:     cfg.mode || 'edit',
                         lang:     cfg.lang || 'en',
                         baseUrl:  cfg.baseUrl,

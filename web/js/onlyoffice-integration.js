@@ -140,18 +140,34 @@
 
             // Resolve document content
             var docContent = opts.document || null; // string (binary data) or Blob/ArrayBuffer
+            // Track a blob:/http: document URL (if any) so destroy() can revoke it.
+            var docUrl = (typeof docContent === 'string'
+                && (docContent.indexOf('blob:') === 0 || docContent.indexOf('http') === 0))
+                ? docContent : null;
             var fileType = opts.fileType || 'docx';
             var documentType = detectType(fileType);
             var docTitle = opts.title || ('Untitled.' + fileType);
 
-            // If no document provided, load blank template
+            // Resolve the bytes OnlyOffice should open. asc_openDocument's `buf`
+            // accepts either the XLSY/DOCY/PPTY string form (blank templates) or
+            // the raw internal binary as a Uint8Array (what x2t/convertDocument
+            // returns). The original code only handled the string form, so a
+            // converted document (a Uint8Array) fell through and the editor
+            // opened blank.
             var binData = null;
-            if (!docContent && _blankTemplates && _blankTemplates[fileType]) {
-                binData = _blankTemplates[fileType];
+            if (docContent instanceof Uint8Array) {
+                binData = docContent;
+            } else if (docContent instanceof ArrayBuffer) {
+                binData = new Uint8Array(docContent);
             } else if (typeof docContent === 'string' && docContent.indexOf('http') !== 0 && docContent.indexOf('blob:') !== 0) {
                 // Raw binary data string (DOCY/XLSY/PPTY format)
                 binData = docContent;
+            } else if (!docContent && _blankTemplates && _blankTemplates[fileType]) {
+                binData = _blankTemplates[fileType];
             }
+            // Media (images extracted from the source document) keyed by the
+            // path OnlyOffice references them under, as object URLs.
+            var imageUrls = opts.media || null;
 
             var config = {
                 documentType: documentType,
@@ -184,6 +200,14 @@
                 },
                 events: {
                     onAppReady: function () {
+                        // Register extracted images first, then open the document
+                        // (mirrors onlyoffice-web-local's own open sequence).
+                        if (imageUrls && Object.keys(imageUrls).length) {
+                            docEditor.sendCommand({
+                                command: 'asc_setImageUrls',
+                                data: { urls: imageUrls }
+                            });
+                        }
                         // Send the document binary data to open it
                         if (binData) {
                             docEditor.sendCommand({
@@ -196,6 +220,11 @@
                     onDocumentReady: function () {
                         // Hook the download mechanism for saves
                         _hookSave(containerEl);
+                        // Recolor the editor's header bar to match the caller's
+                        // colour (the file-type icon's primary colour).
+                        if (opts.headerColor) {
+                            _applyHeaderColor(containerEl, opts.headerColor);
+                        }
                     },
                     onDocumentStateChange: function (event) {
                         // event.data = true when doc is modified
@@ -240,6 +269,46 @@
     }
 
     var _mountSeq = 0;
+
+    /**
+     * Recolor the OnlyOffice header bar (`#box-document-title` and the sheet-tab
+     * strip) to a given colour, so the editor matches the file-type icon. The
+     * editor runs in a same-origin iframe, so we can reach its document and
+     * inject a stylesheet. The header renders slightly after onDocumentReady, so
+     * retry a few times.
+     */
+    function _applyHeaderColor(containerEl, color) {
+        var tries = 0;
+        function apply() {
+            tries++;
+            var iframe = containerEl.querySelector('iframe');
+            var doc = null;
+            try { doc = iframe && iframe.contentDocument; } catch (e) { doc = null; }
+            if (!doc || !doc.head) {
+                if (tries < 20) { setTimeout(apply, 250); }
+                return;
+            }
+            var id = 'oo-header-color';
+            var style = doc.getElementById(id);
+            if (!style) {
+                style = doc.createElement('style');
+                style.id = id;
+                doc.head.appendChild(style);
+            }
+            // #box-document-title is the coloured title bar; .tabs carries the
+            // sheet-tab strip (spreadsheets) which shares the header colour.
+            style.textContent =
+                '#box-document-title, #box-document-title .extra,'
+                + ' .toolbar.editor-colored, #box-doc-name,'
+                + ' .statusbar .cnt-lang, #box-document-title .hedset > .btn-slot .icon { }'
+                + '#box-document-title, #box-document-title .extra,'
+                + ' .asc-sheet-tabs, .statusBarBox .box-tabs, .tabs.short {'
+                + ' background-color: ' + color + ' !important; }';
+            // The header may repaint after a late layout pass; keep it a moment.
+            if (tries < 8) { setTimeout(apply, 400); }
+        }
+        apply();
+    }
 
     // ── Save mechanism ──────────────────────────────────────────────────────
     // Based on onlyoffice-local/core saveStream pattern:
@@ -393,12 +462,13 @@
      *   media: extracted media files as { path: blobUrl }
      */
     function importFile(file, baseUrl) {
-        // Use the onlyoffice-web-local convertDocument API if available
+        // Prefer the onlyoffice-web-local convertDocument API when present (it is
+        // a Vue component library, so this is usually only available when the
+        // host app bundles Vue); otherwise use the x2t-wasm converter directly.
         if (global.OnlyOfficeWebLocal && global.OnlyOfficeWebLocal.convertDocument) {
             return global.OnlyOfficeWebLocal.convertDocument(file);
         }
 
-        // Fallback: use the UMD module's converter
         var base = baseUrl || VENDOR_BASE;
         return _ensureX2t(base).then(function () {
             return file.arrayBuffer();
@@ -411,14 +481,19 @@
 
             _x2tModule.FS.writeFile(inputPath, uint8);
 
-            var params = '<TaskQueueDataConvert>'
+            var params = '<?xml version="1.0" encoding="utf-8"?>'
+                + '<TaskQueueDataConvert xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">'
                 + '<m_sFileFrom>' + inputPath + '</m_sFileFrom>'
+                + '<m_sThemeDir>/working/themes</m_sThemeDir>'
                 + '<m_sFileTo>' + outputPath + '</m_sFileTo>'
-                + '<m_nFormatTo>0</m_nFormatTo>'
+                + '<m_bIsNoBase64>false</m_bIsNoBase64>'
                 + '</TaskQueueDataConvert>';
 
             _x2tModule.FS.writeFile('/working/params.xml', params);
-            _x2tModule._ASC_convertDocument('/working/params.xml');
+            // This x2t wasm build exports the converter as `main1` (invoked via
+            // ccall), not `_ASC_convertDocument`. A non-zero return is a failure.
+            var rc = _x2tModule.ccall('main1', 'number', ['string'], ['/working/params.xml']);
+            if (rc !== 0) { throw new Error('x2t conversion failed (code ' + rc + ')'); }
 
             var bin = _x2tModule.FS.readFile(outputPath);
             var type = detectType(ext);
@@ -439,18 +514,43 @@
         });
     }
 
+    var _x2tPromise = null;
+    var X2T_WORKING_DIRS = ['/working', '/working/media', '/working/fonts', '/working/themes'];
+    var X2T_INIT_TIMEOUT = 60000;
+
     function _ensureX2t(base) {
         if (_x2tReady && _x2tModule) return Promise.resolve();
-        return new Promise(function (resolve, reject) {
+        if (_x2tPromise) return _x2tPromise;
+        // x2t.js is an Emscripten module: `window.Module` exists at script.onload
+        // but the wasm runtime isn't ready until onRuntimeInitialized fires, and
+        // the /working dirs must exist before any FS.writeFile. Mirror the
+        // onlyoffice-web-local init sequence exactly.
+        _x2tPromise = new Promise(function (resolve, reject) {
             var script = document.createElement('script');
             script.src = base + 'wasm/x2t/x2t.js';
             script.onload = function () {
-                if (global.Module) {
-                    _x2tModule = global.Module;
-                    _x2tReady = true;
-                    resolve();
-                } else {
-                    reject(new Error('x2t module did not load'));
+                var M = global.Module;
+                if (!M) { reject(new Error('x2t module did not load')); return; }
+                var timer = setTimeout(function () {
+                    if (!_x2tReady) { reject(new Error('x2t init timeout')); }
+                }, X2T_INIT_TIMEOUT);
+                var finish = function () {
+                    try {
+                        clearTimeout(timer);
+                        X2T_WORKING_DIRS.forEach(function (d) {
+                            try { M.FS.mkdir(d); } catch (e) {}
+                        });
+                        _x2tModule = M;
+                        _x2tReady = true;
+                        resolve();
+                    } catch (e) { reject(e); }
+                };
+                // If the runtime is already up (ccall present), finish now;
+                // otherwise wait for the Emscripten hook.
+                if (typeof M.ccall === 'function' && M.calledRun) { finish(); }
+                else {
+                    var prev = M.onRuntimeInitialized;
+                    M.onRuntimeInitialized = function () { if (prev) { try { prev(); } catch (e) {} } finish(); };
                 }
             };
             script.onerror = function () {
@@ -458,6 +558,8 @@
             };
             document.head.appendChild(script);
         });
+        _x2tPromise['catch'](function () { _x2tPromise = null; });
+        return _x2tPromise;
     }
 
     /**
