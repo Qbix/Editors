@@ -65,13 +65,19 @@ Q.Editors.Sandbox.prototype = {
         config = config || {};
         return new Promise(function (resolve, reject) {
             var origin = self.options.origin || null;
+            // allowSameOrigin: first-party "trusted" mode — the engine assets are
+            // served from the host's own plugin folder, so the iframe needs
+            // allow-same-origin to XHR them (OnlyOffice's sdkjs/fonts/wasm). Without
+            // a separate origin AND without this, the iframe is opaque and the
+            // engine cannot load its assets.
+            var sameOrigin = self.options.allowSameOrigin || !!origin;
 
             // ── Create iframe ────────────────────────────────────
             var iframe = document.createElement('iframe');
             self._iframe = iframe;
 
             var sb = 'allow-scripts';
-            if (origin) sb += ' allow-same-origin';
+            if (sameOrigin) sb += ' allow-same-origin';
             iframe.setAttribute('sandbox', sb);
             iframe.setAttribute('allow', 'clipboard-read; clipboard-write');
             iframe.style.cssText = 'width:100%;border:none;display:block;'
@@ -83,7 +89,10 @@ Q.Editors.Sandbox.prototype = {
 
             // ── Wait for bridge-ready, then send init ────────────
             self._on('bridge-ready', function () {
-                var base = origin || Q.pluginBaseUrl('Editors');
+                // Absolute base: the bridge runs inside the iframe, so relative
+                // plugin paths would resolve against the bridge's own location and
+                // 404. Q.url() makes them absolute against the host origin.
+                var base = origin || Q.url(Q.pluginBaseUrl('Editors'));
                 self._post({
                     cmd:            'init',
                     engine:         engine,
