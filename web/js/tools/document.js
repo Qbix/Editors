@@ -38,6 +38,12 @@ Q.Tool.define('Editors/document', function (options) {
     var tool  = this;
     var state = tool.state;
 
+    // These tools don't declare text via Q.Text.addFor, so tool.text can be
+    // undefined when activated on a page that didn't preload Editors text —
+    // without this guard the constructor throws here (before refresh), and
+    // Q.activate swallows it, leaving an empty, unrendered editor element.
+    tool.text = tool.text || {};
+
     state.lang = state.lang
         || (navigator.language || 'en').split('-')[0];
 
@@ -58,6 +64,7 @@ Q.Tool.define('Editors/document', function (options) {
     lang:           null,
     readOnly:       false,
     useOnlyOffice:  false,
+    headerColor:    null,      // recolor the editor header to match the file-type icon
     sandbox:        {},        // per-instance sandbox option overrides
 
     // internal
@@ -84,6 +91,10 @@ Q.Tool.define('Editors/document', function (options) {
         var state = tool.state;
         var $te   = $(tool.element);
         var type  = state.type;
+
+        // The tool's layout stylesheet (gives the editor area a real height so
+        // the sandboxed iframe doesn't collapse to the 150px HTML default).
+        Q.addStylesheet(Q.url(Q.pluginBaseUrl('Editors') + '/css/tools/document.css'));
 
         // Detect engine
         var ooAvailable = state.useOnlyOffice || Q.Editors.ooAvailable;
@@ -332,7 +343,7 @@ Q.Tool.define('Editors/document', function (options) {
                 // (reachable via <script> tags but not via XHR — OnlyOffice
                 //  may need separate-origin mode for full functionality).
                 var vendorBase = Q.getObject('Editors.onlyoffice.vendorPath', Q.config)
-                    || Q.pluginBaseUrl('Editors') + '/vendor/';
+                    || (Q.url(Q.pluginBaseUrl('Editors')) + '/vendor/');
                 if (origin) {
                     vendorBase = origin + '/vendor/';
                 }
@@ -343,6 +354,7 @@ Q.Tool.define('Editors/document', function (options) {
                     mode:     state.readOnly ? 'view' : 'edit',
                     lang:     state.lang,
                     baseUrl:  vendorBase,
+                    headerColor: state.headerColor || null,
                     user:     { id: state.userId || 'user-1', name: state.userId || 'User' }
                 };
                 break;
